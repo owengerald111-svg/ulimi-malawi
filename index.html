@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ulimi-google-client-id" content="">
+    <meta name="ulimi-owner-emails" content="owengerald@gmail.com">
+    <title>Ulimi - Agriculture Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div id="landingPage" class="landing-page">
+        <div class="landing-hero">
+            <div class="landing-bg" aria-hidden="true">
+                <div class="landing-bg-slide slide-1"></div>
+                <div class="landing-bg-slide slide-2"></div>
+                <div class="landing-bg-slide slide-3"></div>
+            </div>
+            <div class="landing-overlay" aria-hidden="true"></div>
+            <div class="container py-5">
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-4">
+                    <div class="landing-brand">
+                        <div class="landing-logo"><i class="fa-solid fa-seedling"></i></div>
+                        <div>
+                            <div class="landing-kicker">Agriculture Marketplace</div>
+                            <h1 class="display-5 fw-bold mb-2">Ulimi</h1>
+                            <p class="lead mb-0">A trusted portal for direct buying & selling, real market prices, agri finance and crop insurance.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-light btn-lg" type="button" onclick="openAuth('login')"><i class="fa-solid fa-right-to-bracket me-2"></i>Login</button>
+                        <button class="btn btn-outline-light btn-lg" type="button" onclick="openAuth('register')"><i class="fa-solid fa-user-plus me-2"></i>Create account</button>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-4">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fa-solid fa-store"></i></div>
+                            <div>
+                                <div class="fw-semibold">Direct marketplace</div>
+                                <div class="text-white-50 small">Sellers post produce, buyers send inquiries and contact fast.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div>
+                                <div class="fw-semibold">Real market prices</div>
+                                <div class="text-white-50 small">Track reference prices by product and market location.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <div class="fw-semibold">Finance & insurance</div>
+                                <div class="text-white-50 small">Request loans or crop cover and track approval status.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container my-4">
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="fa-solid fa-bolt me-2"></i>Featured listings</h6>
+                                <button class="btn btn-sm btn-outline-success" type="button" onclick="openAuth('login')">Login to view more</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="landingListings"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Today’s market prices</h6>
+                                <button class="btn btn-sm btn-outline-success" type="button" onclick="openAuth('login')">Login to track prices</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="landingPrices"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h6 class="mb-0"><i class="fa-solid fa-sparkles me-2"></i>What Ulimi offers</h6>
+                                <div class="small text-muted">See how the platform helps farmers, buyers and partners.</div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 align-items-stretch">
+                                <div class="col-lg-6">
+                                    <div class="service-shot">
+                                        <img class="service-shot-img" alt="Agriculture marketplace" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=70" loading="lazy">
+                                        <div class="service-shot-body">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <div class="service-shot-icon"><i class="fa-solid fa-store"></i></div>
+                                                <div class="fw-semibold">Marketplace (direct buyers & sellers)</div>
+                                            </div>
+                                            <div class="text-muted small">Post produce, get inquiries, negotiate and build trust with profile verification.</div>
+                                            <div class="mt-2 small">
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Listings by region & category</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Inquiries + in-app chat</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Verified seller info</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="service-shot">
+                                        <img class="service-shot-img" alt="Market prices" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=70" loading="lazy">
+                                        <div class="service-shot-body">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <div class="service-shot-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                                <div class="fw-semibold">Real market prices</div>
+                                            </div>
+                                            <div class="text-muted small">Transparent reference prices by product and location to help you sell and buy fairly.</div>
+                                            <div class="mt-2 small">
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Search by market</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Compare price trends</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Trusted sources</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="service-shot">
+                                        <img class="service-shot-img" alt="Agri finance" src="https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=1400&q=70" loading="lazy">
+                                        <div class="service-shot-body">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <div class="service-shot-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                                                <div class="fw-semibold">Agri finance gateway</div>
+                                            </div>
+                                            <div class="text-muted small">Request loans for inputs and expansion, with a clear review workflow.</div>
+                                            <div class="mt-2 small">
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Fast application form</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Status tracking</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Admin review notes</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="service-shot">
+                                        <img class="service-shot-img" alt="Crop insurance" src="https://images.unsplash.com/photo-1528744598421-b7b93e12df73?auto=format&fit=crop&w=1400&q=70" loading="lazy">
+                                        <div class="service-shot-body">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <div class="service-shot-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                                <div class="fw-semibold">Crop insurance gateway</div>
+                                            </div>
+                                            <div class="text-muted small">Protect your season with insurance requests and transparent approvals.</div>
+                                            <div class="mt-2 small">
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Risk & location details</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Approval workflow</div>
+                                                <div><i class="fa-solid fa-check me-2 text-success"></i>Policy notes</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h6 class="mb-0"><i class="fa-solid fa-layer-group me-2"></i>Ulimi in action</h6>
+                                <div class="small text-muted">A single platform for trade, transparency, finance and protection.</div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="image-feature">
+                                        <img class="image-feature-img" alt="Farm produce marketplace" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=70" loading="lazy">
+                                        <div class="image-feature-body">
+                                            <div class="fw-semibold">Marketplace</div>
+                                            <div class="small text-muted">Farmers list produce. Buyers connect instantly.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="image-feature">
+                                        <img class="image-feature-img" alt="Market prices analytics" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" loading="lazy">
+                                        <div class="image-feature-body">
+                                            <div class="fw-semibold">Market prices</div>
+                                            <div class="small text-muted">Transparent reference prices by market & product.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="image-feature">
+                                        <img class="image-feature-img" alt="Agri finance" src="https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=900&q=70" loading="lazy">
+                                        <div class="image-feature-body">
+                                            <div class="fw-semibold">Agri finance</div>
+                                            <div class="small text-muted">Loan request gateway with admin review workflow.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="image-feature">
+                                        <img class="image-feature-img" alt="Crop insurance" src="https://images.unsplash.com/photo-1528744598421-b7b93e12df73?auto=format&fit=crop&w=900&q=70" loading="lazy">
+                                        <div class="image-feature-body">
+                                            <div class="fw-semibold">Insurance</div>
+                                            <div class="small text-muted">Crop cover requests with approvals & status tracking.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-muted small mt-4">
+                <div class="fw-semibold">Demo accounts</div>
+                <div>Farmer: farmer@ulimi.local / farmer123</div>
+                <div>Buyer: buyer@ulimi.local / buyer123</div>
+                <div>Admin: admin@ulimi.local / admin123</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="authPage" class="auth-container d-none">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <div class="brand">
+                                <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+                                <div>
+                                    <h3 class="mb-0">Ulimi</h3>
+                                    <small class="opacity-75">Agriculture Marketplace • Prices • Finance • Insurance</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="auth-body">
+                            <div id="authError" class="alert alert-danger d-none" role="alert">
+                                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                                <span id="authErrorText"></span>
+                            </div>
+
+                            <ul class="nav nav-pills nav-fill mb-3" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button" role="tab">Login</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerPane" type="button" role="tab">Create account</button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="loginPane" role="tabpanel">
+                                    <div id="googleAuthBox" class="mb-3">
+                                        <div class="fw-semibold mb-2">Continue with Google</div>
+                                        <div id="googleBtn"></div>
+                                        <div class="small text-muted mt-2">We will send a verification code to your Google email.</div>
+                                    </div>
+
+                                    <div id="otpBox" class="card border-0 bg-light d-none">
+                                        <div class="card-body">
+                                            <div class="fw-semibold mb-1"><i class="fa-solid fa-shield-halved me-2"></i>Enter verification code</div>
+                                            <div class="small text-muted">We sent a 6-digit code to <span class="fw-semibold" id="otpEmail"></span></div>
+                                            <form id="otpForm" class="mt-3">
+                                                <div class="row g-2">
+                                                    <div class="col-8">
+                                                        <input id="otpCode" class="form-control" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" minlength="6" maxlength="6" required>
+                                                    </div>
+                                                    <div class="col-4 d-grid">
+                                                        <button class="btn btn-success" type="submit">Verify</button>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                                    <button class="btn btn-sm btn-outline-secondary" type="button" onclick="resetOtpFlow()"><i class="fa-solid fa-rotate me-2"></i>Start over</button>
+                                                    <button class="btn btn-sm btn-outline-primary" type="button" onclick="resendOtp()"><i class="fa-solid fa-paper-plane me-2"></i>Resend code</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <form id="loginForm">
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="loginEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="loginPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="loginPassword" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100">
+                                            <i class="fa-solid fa-right-to-bracket me-2"></i>Login
+                                        </button>
+                                    </form>
+
+                                    <div class="mt-3 small text-muted">
+                                        <div class="fw-semibold mb-1">Demo accounts</div>
+                                        <div>Farmer: farmer@ulimi.local / farmer123</div>
+                                        <div>Buyer: buyer@ulimi.local / buyer123</div>
+                                        <div>Admin: admin@ulimi.local / admin123</div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="registerPane" role="tabpanel">
+                                    <form id="registerForm">
+                                        <div class="mb-3">
+                                            <label for="regName" class="form-label">Full name</label>
+                                            <input type="text" class="form-control" id="regName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="regEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="regEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="regRole" class="form-label">Role</label>
+                                            <select id="regRole" class="form-select" required>
+                                                <option value="farmer">Farmer / Seller</option>
+                                                <option value="buyer">Buyer</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="regPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="regPassword" minlength="6" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-outline-success w-100">
+                                            <i class="fa-solid fa-user-plus me-2"></i>Create account
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="mt-3 text-center small text-muted">
+                        <span class="me-2"><i class="fa-solid fa-store"></i> Marketplace</span>
+                        <span class="me-2"><i class="fa-solid fa-chart-line"></i> Prices</span>
+                        <span class="me-2"><i class="fa-solid fa-hand-holding-dollar"></i> Finance</span>
+                        <span><i class="fa-solid fa-shield-halved"></i> Insurance</span>
+                    </div>
+
+                    <div class="mt-3 d-grid">
+                        <button class="btn btn-outline-light" type="button" onclick="showLanding()"><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-forest d-none">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showHome()">
+                <i class="fa-solid fa-seedling me-2"></i>Ulimi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showHome()"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showMarketplace()"><i class="fa-solid fa-store me-1"></i>Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPrices()"><i class="fa-solid fa-chart-line me-1"></i>Market Prices</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showFinance()"><i class="fa-solid fa-hand-holding-dollar me-1"></i>Agri Finance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showInsurance()"><i class="fa-solid fa-shield-halved me-1"></i>Insurance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showChat()"><i class="fa-solid fa-comments me-1"></i>Chat</a></li>
+                    <li id="adminNav" class="nav-item d-none"><a class="nav-link" href="#" onclick="showAdmin()"><i class="fa-solid fa-user-gear me-1"></i>Admin</a></li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-user me-1"></i><span id="navUserName"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><button class="dropdown-item" type="button" onclick="showProfile()"><i class="fa-solid fa-id-card me-2"></i>My profile</button></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="app" class="container mt-4 d-none">
+        <div id="homeSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="hero-card">
+                        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
+                            <div>
+                                <h2 class="mb-1">Welcome, <span id="homeUserName"></span></h2>
+                                <div class="text-muted">Buy and sell directly. Check real market prices. Request loans and crop insurance.</div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-light" onclick="showMarketplace()"><i class="fa-solid fa-store me-2"></i>Open marketplace</button>
+                                <button class="btn btn-light" onclick="showPrices()"><i class="fa-solid fa-chart-line me-2"></i>View prices</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon bg-success-subtle text-success"><i class="fa-solid fa-store"></i></div>
+                                <div>
+                                    <div class="text-muted small">Active Listings</div>
+                                    <div class="fs-4 fw-bold" id="statListings">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon bg-warning-subtle text-warning"><i class="fa-solid fa-chart-line"></i></div>
+                                <div>
+                                    <div class="text-muted small">Products With Prices</div>
+                                    <div class="fs-4 fw-bold" id="statPrices">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon bg-primary-subtle text-primary"><i class="fa-solid fa-paper-plane"></i></div>
+                                <div>
+                                    <div class="text-muted small">Your Requests</div>
+                                    <div class="fs-4 fw-bold" id="statRequests">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h5 class="mb-0"><i class="fa-solid fa-bolt me-2"></i>Quick actions</h5>
+                                <div class="small text-muted">Choose what you want to do next</div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="quick-card" onclick="showMarketplace()">
+                                        <div class="quick-icon"><i class="fa-solid fa-store"></i></div>
+                                        <div>
+                                            <div class="fw-semibold">Marketplace</div>
+                                            <div class="text-muted small">Browse listings, post produce, contact sellers/buyers</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="quick-card" onclick="showFinance()">
+                                        <div class="quick-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                                        <div>
+                                            <div class="fw-semibold">Agri finance</div>
+                                            <div class="text-muted small">Apply for a loan and track approval status</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="quick-card" onclick="showInsurance()">
+                                        <div class="quick-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                        <div>
+                                            <div class="fw-semibold">Crop insurance</div>
+                                            <div class="text-muted small">Request crop cover for your farm</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="quick-card" onclick="showPrices()">
+                                        <div class="quick-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                        <div>
+                                            <div class="fw-semibold">Market prices</div>
+                                            <div class="text-muted small">See trending prices and last updated date</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="profileSection" class="section d-none">
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="fa-solid fa-id-card me-2"></i>My profile</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Name</div>
+                                    <div class="fw-semibold" id="profileName"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Email</div>
+                                    <div class="fw-semibold" id="profileEmail"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Role</div>
+                                    <div class="fw-semibold text-capitalize" id="profileRole"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Member since</div>
+                                    <div class="fw-semibold" id="profileSince"></div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-2">
+                                <h6 class="mb-0"><i class="fa-solid fa-user-pen me-2"></i>Update profile (trust)</h6>
+                                <div class="small text-muted">Complete your profile so buyers/sellers can trust you.</div>
+                            </div>
+
+                            <form id="profileForm">
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="pfBusiness">Business / Farm name</label>
+                                        <input id="pfBusiness" class="form-control" placeholder="e.g. Chikondi Farm">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="pfPhone">Phone / WhatsApp</label>
+                                        <input id="pfPhone" class="form-control" placeholder="+265...">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mt-1">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="pfLocation">Location</label>
+                                        <input id="pfLocation" class="form-control" placeholder="e.g. Lilongwe">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="pfAvatar">Profile photo (URL)</label>
+                                        <input id="pfAvatar" type="url" class="form-control" placeholder="https://...">
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <label class="form-label" for="pfBio">Short bio</label>
+                                    <textarea id="pfBio" class="form-control" rows="2" placeholder="What do you sell/buy, your experience, delivery, etc."></textarea>
+                                </div>
+                                <div class="mt-2">
+                                    <label class="form-label" for="pfVerification">Verification info (optional)</label>
+                                    <input id="pfVerification" class="form-control" placeholder="e.g. National ID last 4 digits / Cooperative / Association">
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Save profile</button>
+                                </div>
+                                <div class="small text-muted mt-2">Note: this demo stores data in your browser (localStorage).</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-comments me-2"></i>Chat</h4>
+                        <div class="text-muted">Communicate with sellers and buyers in-app.</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-inbox me-2"></i>Inbox</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="chatThreads"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h6 class="mb-0" id="chatHeaderTitle"><i class="fa-solid fa-message me-2"></i>Select a conversation</h6>
+                                <div class="small text-muted" id="chatHeaderMeta"></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="chatEmpty" class="text-muted">Start a chat from a listing in the marketplace.</div>
+                            <div id="chatMessages" class="chat-messages d-none"></div>
+
+                            <form id="chatComposeForm" class="mt-3 d-none">
+                                <div class="input-group">
+                                    <input id="chatMessageInput" class="form-control" placeholder="Type your message..." autocomplete="off" required>
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="marketplaceSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-store me-2"></i>Marketplace</h4>
+                        <div class="text-muted">Direct sellers and buyers</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-filter me-2"></i>Search & filters</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label" for="mpSearch">Search</label>
+                                <input id="mpSearch" class="form-control" placeholder="e.g. maize, rice, beans" oninput="renderMarketplace()">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="mpCategory">Category</label>
+                                <select id="mpCategory" class="form-select" onchange="renderMarketplace()">
+                                    <option value="">All</option>
+                                    <option value="cereals">Cereals</option>
+                                    <option value="legumes">Legumes</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="livestock">Livestock</option>
+                                    <option value="inputs">Inputs</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="mpRegion">Region</label>
+                                <input id="mpRegion" class="form-control" placeholder="e.g. Lilongwe" oninput="renderMarketplace()">
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-outline-secondary" onclick="resetMarketplaceFilters()"><i class="fa-solid fa-rotate me-2"></i>Reset</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="newListingCard" class="card mt-3 d-none">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-plus me-2"></i>Post a listing</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="listingForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="listTitle">Product</label>
+                                    <input id="listTitle" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="listCategory">Category</label>
+                                    <select id="listCategory" class="form-select" required>
+                                        <option value="cereals">Cereals</option>
+                                        <option value="legumes">Legumes</option>
+                                        <option value="vegetables">Vegetables</option>
+                                        <option value="fruits">Fruits</option>
+                                        <option value="livestock">Livestock</option>
+                                        <option value="inputs">Inputs</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label" for="listQuantity">Quantity</label>
+                                        <input id="listQuantity" type="number" step="0.01" min="0" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="listUnit">Unit</label>
+                                        <select id="listUnit" class="form-select" required>
+                                            <option value="kg">kg</option>
+                                            <option value="50kg bag">50kg bag</option>
+                                            <option value="crate">crate</option>
+                                            <option value="litre">litre</option>
+                                            <option value="head">head</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mt-1">
+                                    <div class="col-6">
+                                        <label class="form-label" for="listPrice">Price</label>
+                                        <input id="listPrice" type="number" step="0.01" min="0" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="listCurrency">Currency</label>
+                                        <select id="listCurrency" class="form-select" required>
+                                            <option value="MWK">MWK</option>
+                                            <option value="USD">USD</option>
+                                            <option value="ZMW">ZMW</option>
+                                            <option value="TZS">TZS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mt-2 mb-3">
+                                    <label class="form-label" for="listRegion">Region / Location</label>
+                                    <input id="listRegion" class="form-control" placeholder="e.g. Blantyre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="listPhone">Phone / WhatsApp</label>
+                                    <input id="listPhone" class="form-control" placeholder="e.g. +265..." required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="listNotes">Notes</label>
+                                    <textarea id="listNotes" class="form-control" rows="2" placeholder="quality, delivery options, etc."></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Publish listing</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h6 class="mb-0"><i class="fa-solid fa-list me-2"></i>Listings</h6>
+                                <div class="small text-muted" id="mpCount"></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="marketplaceList" class="row g-3"></div>
+                            <div id="marketplaceEmpty" class="empty-state d-none">
+                                <div class="empty-icon"><i class="fa-solid fa-seedling"></i></div>
+                                <div class="fw-semibold">No listings found</div>
+                                <div class="text-muted small">Try changing your search or be the first to post.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-inbox me-2"></i>My inquiries</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="myInquiries"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="pricesSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-chart-line me-2"></i>Market prices</h4>
+                        <div class="text-muted">Reference prices for agricultural products</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-magnifying-glass me-2"></i>Search prices</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label" for="priceSearch">Product</label>
+                                <input id="priceSearch" class="form-control" placeholder="Search product" oninput="renderPrices()">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="priceMarket">Market</label>
+                                <input id="priceMarket" class="form-control" placeholder="e.g. Limbe Market" oninput="renderPrices()">
+                            </div>
+                            <div class="small text-muted" id="pricesMeta"></div>
+                        </div>
+                    </div>
+
+                    <div id="adminPriceEditor" class="card mt-3 d-none">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-pen-to-square me-2"></i>Admin update price</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="priceForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="priceProduct">Product</label>
+                                    <input id="priceProduct" class="form-control" required>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label" for="priceValue">Price</label>
+                                        <input id="priceValue" type="number" step="0.01" min="0" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="priceUnit">Unit</label>
+                                        <input id="priceUnit" class="form-control" placeholder="e.g. kg" required>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mt-1">
+                                    <div class="col-6">
+                                        <label class="form-label" for="priceCurrency">Currency</label>
+                                        <select id="priceCurrency" class="form-select" required>
+                                            <option value="MWK">MWK</option>
+                                            <option value="USD">USD</option>
+                                            <option value="ZMW">ZMW</option>
+                                            <option value="TZS">TZS</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="priceMarketName">Market</label>
+                                        <input id="priceMarketName" class="form-control" placeholder="e.g. Mzuzu" required>
+                                    </div>
+                                </div>
+                                <div class="mt-2 mb-3">
+                                    <label class="form-label" for="priceSource">Source</label>
+                                    <input id="priceSource" class="form-control" placeholder="e.g. market survey">
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Save price</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                                <h6 class="mb-0"><i class="fa-solid fa-table me-2"></i>Price board</h6>
+                                <div class="small text-muted" id="pricesCount"></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="pricesTable"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="financeSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-hand-holding-dollar me-2"></i>Agri finance</h4>
+                        <div class="text-muted">Loan requests (gateway)</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-file-signature me-2"></i>Request a loan</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="loanForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="loanPurpose">Purpose</label>
+                                    <input id="loanPurpose" class="form-control" placeholder="e.g. fertilizer and seed" required>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label" for="loanAmount">Amount</label>
+                                        <input id="loanAmount" type="number" step="0.01" min="0" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="loanCurrency">Currency</label>
+                                        <select id="loanCurrency" class="form-select" required>
+                                            <option value="MWK">MWK</option>
+                                            <option value="USD">USD</option>
+                                            <option value="ZMW">ZMW</option>
+                                            <option value="TZS">TZS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mt-2 mb-3">
+                                    <label class="form-label" for="loanTerm">Preferred term (months)</label>
+                                    <input id="loanTerm" type="number" min="1" class="form-control" value="6" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="loanPhone">Phone</label>
+                                    <input id="loanPhone" class="form-control" placeholder="+265..." required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="loanNotes">Notes</label>
+                                    <textarea id="loanNotes" class="form-control" rows="2" placeholder="farm size, crop type, expected harvest"></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Submit request</button>
+                                </div>
+                                <div class="small text-muted mt-2">This is a gateway form; approvals are handled by the admin module.</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>My loan requests</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="myLoans"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="insuranceSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-shield-halved me-2"></i>Crop insurance</h4>
+                        <div class="text-muted">Request crop cover (gateway)</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-file-contract me-2"></i>Request insurance</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="insuranceForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="insCrop">Crop</label>
+                                    <input id="insCrop" class="form-control" placeholder="e.g. maize" required>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label" for="insArea">Area</label>
+                                        <input id="insArea" type="number" step="0.01" min="0" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="insAreaUnit">Unit</label>
+                                        <select id="insAreaUnit" class="form-select" required>
+                                            <option value="hectares">hectares</option>
+                                            <option value="acres">acres</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mt-2 mb-3">
+                                    <label class="form-label" for="insRegion">Region / Location</label>
+                                    <input id="insRegion" class="form-control" placeholder="e.g. Kasungu" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="insPhone">Phone</label>
+                                    <input id="insPhone" class="form-control" placeholder="+265..." required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="insNotes">Notes</label>
+                                    <textarea id="insNotes" class="form-control" rows="2" placeholder="risks, irrigation, season"></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Submit request</button>
+                                </div>
+                                <div class="small text-muted mt-2">This is a gateway form; approvals are handled by the admin module.</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>My insurance requests</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="myInsurance"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="adminSection" class="section d-none">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h4 class="mb-0"><i class="fa-solid fa-user-gear me-2"></i>Admin</h4>
+                        <div class="text-muted">Manage prices, finance and insurance requests</div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div id="adminStats" class="row g-3"></div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-hand-holding-dollar me-2"></i>Loan requests</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="adminLoans"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-shield-halved me-2"></i>Insurance requests</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="adminInsurance"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-store me-2"></i>Marketplace moderation</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="adminListings"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fa-solid fa-envelope me-2"></i>Send inquiry</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="inquiryForm">
+                        <input type="hidden" id="inqListingId">
+                        <div class="mb-2">
+                            <div class="small text-muted">Listing</div>
+                            <div class="fw-semibold" id="inqListingTitle"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="inqMessage">Message</label>
+                            <textarea id="inqMessage" class="form-control" rows="3" placeholder="Introduce yourself, quantity needed, delivery, etc." required></textarea>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label" for="inqPhone">Your phone</label>
+                                <input id="inqPhone" class="form-control" placeholder="+265..." required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="inqEmail">Your email</label>
+                                <input id="inqEmail" type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-3">
+                            <button class="btn btn-success" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
